@@ -114,7 +114,19 @@ namespace Geometry
 
 		virtual double get_area()const = 0;
 		virtual double get_perimetr()const = 0;
-		virtual void draw()const = 0;
+		virtual void draw()const
+		{
+
+			HWND hwnd = GetConsoleWindow();
+			HDC hdc = GetDC(hwnd);//DC - Это то, на чем мы будем рисовать
+			HPEN hPen = CreatePen(PS_SOLID, 5, color);//PEN карандаш рисует контур фигуры
+			HBRUSH hBrush = CreateSolidBrush(color);//Рисует заливку фигуры
+
+			::DrawFunction(hdc, start_x, start_y, start_x + width, start_y + height);
+
+			SelectObject(::HDC::hdc, hPen);
+			SelectObject(hdc, hBrush);
+		}
 		/*virtual void _draw()const
 		{
 			GDI_INI
